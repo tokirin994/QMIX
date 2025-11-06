@@ -1,0 +1,42 @@
+{
+    "version": "0.2.0",
+    "configurations": [
+        {
+            "name": "Python: Train QMIX",
+            "type": "python", // 解决了警告：使用新的 "python" 类型
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py", // 直接指定入口文件
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            },
+            "args": [
+                // 在这里为训练模式指定命令行参数
+                "--mode",
+                "train"
+            ]
+        },
+        {
+            "name": "Python: Test QMIX",
+            "type": "python",
+            "request": "launch",
+            "program": "${workspaceFolder}/main.py",
+            "console": "integratedTerminal",
+            "justMyCode": true,
+            "env": {
+                "PYTHONPATH": "${workspaceFolder}"
+            },
+            "args": [
+                // 在这里为测试模式指定命令行参数
+                "--mode",
+                "test",
+                // 您也可以在这里添加其他测试时需要的参数
+                // "--model-path",
+                // "path/to/your/model.pth",
+                // "--test-episodes",
+                // "50"
+            ]
+        }
+    ]
+}
