@@ -1,0 +1,5 @@
+**/outputs/
+
+# 字节码和缓存文件
+*.pyc
+__pycache__/
