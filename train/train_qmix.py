@@ -157,7 +157,8 @@ def train_qmix(algorithm_name="QMIX-BH"):
                 with torch.no_grad():
                     target_q_global = target_mixing_net(target_q_agents, target_w1, target_b1, target_w2, target_b2)
                 
-                y = batch_rewards + gamma * target_q_global * (1 - batch_dones)
+                # 修复：将布尔张量转换为浮点数后再进行减法运算
+                y = batch_rewards + gamma * target_q_global * (1 - batch_dones.float())
                 loss = torch.nn.MSELoss()(current_q_global, y.detach())
                 optimizer.zero_grad()
                 loss.backward()
